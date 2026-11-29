@@ -428,268 +428,301 @@ function Home() {
 .ke-delay-3 { transition-delay: .3s; }
 
 /* ==========================================
-   HERO
+   HERO — CLEAN TWO-COLUMN LAYOUT
 ========================================== */
 
-.ke-hero {
-  min-height: 720px;
+.ke-home .ke-hero {
   position: relative;
-  display: flex;
-  align-items: center;
-  isolation: isolate;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(5,20,40,.98) 0%,
-      rgba(9,29,54,.91) 45%,
-      rgba(9,29,54,.48) 100%
-    ),
-    url('/images/hero-panel.jpg') center/cover no-repeat,
-    var(--ke-dark);
+  display: block;
+  min-height: 700px;
+  height: 700px;
   overflow: hidden;
+  isolation: isolate;
+  background: #062b53;
 }
 
-.ke-hero::before {
+/* Background only — do not use the product photo here */
+.ke-home .ke-hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-  background-size: 65px 65px;
-  mask-image: linear-gradient(90deg, black, transparent);
-  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 31, 62, 0.97) 0%,
+      rgba(4, 36, 71, 0.9) 42%,
+      rgba(4, 40, 79, 0.35) 100%
+    ),
+    url("/images/hero-panel.jpg") center / cover no-repeat;
+  mask-image: none;
 }
 
-.ke-hero::after {
-  content: "";
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  right: -170px;
-  top: 50px;
-  border: 1px solid rgba(243,107,24,.22);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 60px rgba(243,107,24,.035),
-    0 0 0 120px rgba(243,107,24,.025);
-  animation: keRotate 35s linear infinite;
+/* Disable the old animated circle */
+.ke-home .ke-hero::after {
+  content: none;
 }
 
-.ke-hero-inner {
-  width: 100%;
-  max-width: 1400px;
-  margin: auto;
-  padding: 100px 7% 125px;
+.ke-home .ke-hero-reference-artwork {
+  display: none;
+}
+
+.ke-home .ke-hero-reference-content {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: 1.25fr .75fr;
+  width: min(620px, 48%);
+  margin-left: 4%;
+  padding-top: 75px;
+}
+
+.ke-home .ke-hero-reference-content .ke-hero-label {
+  display: flex;
   align-items: center;
-  gap: 55px;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: #ff7818;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
 }
 
-.ke-hero-content {
-  animation: keHeroEnter 1s ease both;
+.ke-home .ke-hero-label-line {
+  display: inline-block;
+  width: 50px;
+  height: 3px;
+  flex: 0 0 auto;
+  background: #ff7818;
 }
 
-.ke-hero-logo {
-  display: block;
-  width: 190px;
-  height: 115px;
-  object-fit: contain;
-  object-position: left center;
-  background: white;
-  border-radius: 5px;
-  padding: 4px;
-  margin-bottom: 28px;
-  box-shadow: 0 10px 35px rgba(0,0,0,.15);
+.ke-home .ke-hero-reference-content h1 {
+  margin: 0 0 25px;
+  color: #fff;
+  font-size: clamp(46px, 5.2vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -2px;
+  font-weight: 800;
 }
 
-.ke-hero-label {
+.ke-home .ke-hero-reference-content h1 span {
+  color: #ff7818;
+}
+
+.ke-home .ke-hero-reference-content p {
+  max-width: 520px;
+  margin: 0;
+  color: #e4edf7;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.ke-home .ke-hero-reference-content .ke-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: #ffc08f;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
-}
-
-.ke-live-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--ke-orange);
-  border-radius: 50%;
-  box-shadow: 0 0 0 6px rgba(243,107,24,.15);
-  animation: kePulse 2s infinite;
-}
-
-.ke-hero h1 {
-  color: white;
-  font-size: clamp(43px, 5.4vw, 72px);
-  line-height: 1.1;
-  letter-spacing: -2.5px;
-  margin-bottom: 25px;
-  max-width: 760px;
-}
-
-.ke-hero h1 span {
-  color: var(--ke-orange-light);
-}
-
-.ke-hero-description {
-  max-width: 590px;
-  color: #cbd5e1;
-  line-height: 1.9;
-  font-size: 15px;
-}
-
-.ke-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
+  gap: 12px;
   margin-top: 35px;
+  min-height: 62px;
+  padding: 17px 30px;
+  border-radius: 40px;
+  font-size: 16px;
 }
 
-.ke-hero-location {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #c5d0dd;
-  margin-top: 38px;
-  font-size: 12px;
-}
-
-.ke-hero-location svg {
-  color: var(--ke-orange);
-}
-
-.ke-hero-visual {
-  position: relative;
-  min-height: 390px;
+/* Product photo: separate element, never a background */
+.ke-home .ke-hero-reference-product {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 2%;
+  width: 58%;
+  height: 76%;
+  transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.ke-orbit {
+.ke-home .ke-hero-reference-product img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Bottom contact row */
+.ke-home .ke-hero-reference-footer {
   position: absolute;
-  width: 340px;
-  height: 340px;
-  border: 1px solid rgba(255,255,255,.17);
-  border-radius: 50%;
-  animation: keRotate 30s linear infinite;
-}
-
-.ke-orbit::before,
-.ke-orbit::after {
-  content: "";
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  background: var(--ke-orange);
-  border-radius: 50%;
-}
-
-.ke-orbit::before {
-  top: 45px;
-  left: 35px;
-}
-
-.ke-orbit::after {
-  right: 15px;
-  bottom: 75px;
-}
-
-.ke-visual-card {
-  position: relative;
-  z-index: 2;
-  width: 280px;
-  padding: 32px 25px;
-  text-align: center;
-  border: 1px solid rgba(255,255,255,.25);
-  background: rgba(255,255,255,.09);
-  backdrop-filter: blur(16px);
-  border-radius: 12px;
-  animation: keFloat 5s ease-in-out infinite;
-}
-
-.ke-visual-icon {
-  width: 85px;
-  height: 85px;
-  display: grid;
-  place-items: center;
-  background: var(--ke-orange);
-  color: white;
-  margin: 0 auto 25px;
-  border-radius: 18px;
-  transform: rotate(-5deg);
-  box-shadow: 0 15px 35px rgba(243,107,24,.3);
-}
-
-.ke-visual-icon svg {
-  width: 43px;
-  height: 43px;
-}
-
-.ke-visual-card h3 {
-  color: white;
-  font-size: 21px;
-  margin-bottom: 9px;
-}
-
-.ke-visual-card p {
-  color: #cbd5e1;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.ke-floating-label {
-  position: absolute;
+  z-index: 3;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+  min-height: 78px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: white;
-  padding: 13px 17px;
-  color: var(--ke-navy);
-  border-radius: 5px;
-  font-size: 11px;
-  font-weight: 800;
-  box-shadow: 0 12px 30px rgba(0,0,0,.2);
-  z-index: 3;
-}
-
-.ke-floating-label svg {
-  color: var(--ke-orange);
-}
-
-.ke-float-top {
-  top: 30px;
-  right: -10px;
-  animation: keFloat 4s ease-in-out infinite;
-}
-
-.ke-float-bottom {
-  bottom: 35px;
-  left: -25px;
-  animation: keFloat 4s 1s ease-in-out infinite;
-}
-
-.ke-hero-bottom {
-  position: absolute;
-  z-index: 3;
-  bottom: 0;
-  left: 7%;
-  right: 7%;
-  display: flex;
   justify-content: space-between;
-  padding: 20px 0;
-  border-top: 1px solid rgba(255,255,255,.2);
-  color: #bdc9d8;
-  font-size: 10px;
-  letter-spacing: 1.6px;
+  gap: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.ke-home .ke-hero-reference-contact {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.ke-home .ke-hero-reference-contact span,
+.ke-home .ke-hero-reference-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.ke-home .ke-hero-reference-contact svg {
+  color: #ff7818;
+  flex-shrink: 0;
+}
+
+.ke-home .ke-hero-reference-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.ke-home .ke-hero-reference-dots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ke-home .ke-hero-reference-dots span {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.ke-home .ke-hero-reference-dots span.active {
+  background: #ff7818;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .ke-home .ke-hero {
+    min-height: 650px;
+    height: auto;
+  }
+
+  .ke-home .ke-hero-reference-content {
+    width: 52%;
+    margin-left: 4%;
+    padding-top: 60px;
+    padding-bottom: 130px;
+  }
+
+  .ke-home .ke-hero-reference-content h1 {
+    font-size: clamp(40px, 5.5vw, 58px);
+  }
+
+  .ke-home .ke-hero-reference-product {
+    right: 1%;
+    width: 52%;
+    height: 60%;
+  }
+
+  .ke-home .ke-hero-reference-contact span,
+  .ke-home .ke-hero-reference-contact a {
+    font-size: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ke-home .ke-hero {
+    min-height: 760px;
+    height: auto;
+  }
+
+  .ke-home .ke-hero-reference-content {
+    width: auto;
+    margin: 0 20px;
+    padding-top: 42px;
+    padding-bottom: 0;
+  }
+
+  .ke-home .ke-hero-reference-content .ke-hero-label {
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .ke-home .ke-hero-label-line {
+    width: 32px;
+  }
+
+  .ke-home .ke-hero-reference-content h1 {
+    font-size: clamp(37px, 10vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -1.2px;
+    margin-bottom: 18px;
+  }
+
+  .ke-home .ke-hero-reference-content p {
+    font-size: 15px;
+  }
+
+  .ke-home .ke-hero-reference-content .ke-btn {
+    margin-top: 25px;
+    min-height: 54px;
+    padding: 14px 22px;
+    font-size: 14px;
+  }
+
+  .ke-home .ke-hero-reference-product {
+    top: auto;
+    right: 0;
+    bottom: 115px;
+    transform: none;
+    width: 100%;
+    height: 270px;
+  }
+
+  .ke-home .ke-hero-reference-footer {
+    left: 20px;
+    right: 20px;
+    min-height: 100px;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 15px 0;
+  }
+
+  .ke-home .ke-hero-reference-contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: calc(100% - 65px);
+  }
+
+  .ke-home .ke-hero-reference-contact span,
+  .ke-home .ke-hero-reference-contact a {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .ke-home .ke-hero-reference-divider {
+    display: none;
+  }
+
+  .ke-home .ke-hero-reference-dots {
+    position: absolute;
+    right: 0;
+    bottom: 20px;
+  }
+
+  .ke-home .ke-hero-reference-dots span {
+    width: 10px;
+    height: 10px;
+  }
 }
 
 /* ==========================================
@@ -2215,89 +2248,318 @@ function Home() {
     transform: none;
   }
 }
+  /* ==========================================
+   HERO — REFERENCE BANNER
+========================================== */
 
+.ke-home .ke-hero.ke-hero-reference {
+  position: relative;
+  min-height: 700px;
+  height: min(800px, calc(100vh - 100px));
+  overflow: hidden;
+  isolation: isolate;
+  background: #062b53;
+}
+
+/* Complete banner artwork: background, products and orange swooshes */
+.ke-home .ke-hero-reference-artwork {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/images/komal-hero-banner.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.ke-home .ke-hero-reference-content {
+  position: relative;
+  z-index: 1;
+  width: min(620px, 47%);
+  padding-top: 85px;
+  margin-left: 4%;
+}
+
+.ke-home .ke-hero-reference-content .ke-hero-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: #ff7818;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ke-home .ke-hero-label-line {
+  width: 50px;
+  height: 3px;
+  flex: 0 0 auto;
+  background: #ff7818;
+}
+
+.ke-home .ke-hero-reference-content h1 {
+  margin: 0 0 25px;
+  color: #fff;
+  font-size: clamp(48px, 5.2vw, 76px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -2px;
+}
+
+.ke-home .ke-hero-reference-content h1 span {
+  color: #ff7818;
+}
+
+.ke-home .ke-hero-reference-content p {
+  max-width: 520px;
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.ke-home .ke-hero-reference-content .ke-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 35px;
+  min-height: 62px;
+  padding: 17px 30px;
+  border-radius: 40px;
+  font-size: 16px;
+}
+
+/* Footer line, contact details and dots */
+.ke-home .ke-hero-reference-footer {
+  position: absolute;
+  z-index: 2;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.ke-home .ke-hero-reference-contact {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.ke-home .ke-hero-reference-contact span,
+.ke-home .ke-hero-reference-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.ke-home .ke-hero-reference-contact svg {
+  color: #ff7818;
+  flex-shrink: 0;
+}
+
+.ke-home .ke-hero-reference-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.ke-home .ke-hero-reference-dots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ke-home .ke-hero-reference-dots span {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.ke-home .ke-hero-reference-dots span.active {
+  background: #ff7818;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .ke-home .ke-hero.ke-hero-reference {
+    min-height: 650px;
+    height: auto;
+  }
+
+  .ke-home .ke-hero-reference-artwork {
+    background-position: 58% center;
+  }
+
+  .ke-home .ke-hero-reference-content {
+    width: 55%;
+    padding-top: 65px;
+  }
+
+  .ke-home .ke-hero-reference-content h1 {
+    font-size: clamp(42px, 6vw, 58px);
+  }
+
+  .ke-home .ke-hero-reference-content p {
+    font-size: 16px;
+  }
+
+  .ke-home .ke-hero-reference-contact span,
+  .ke-home .ke-hero-reference-contact a {
+    font-size: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ke-home .ke-hero.ke-hero-reference {
+    min-height: 760px;
+    height: auto;
+  }
+
+  .ke-home .ke-hero-reference-artwork {
+    background-position: 62% center;
+  }
+
+  .ke-home .ke-hero-reference-content {
+    width: auto;
+    margin: 0 20px;
+    padding-top: 45px;
+  }
+
+  .ke-home .ke-hero-reference-content .ke-hero-label {
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .ke-home .ke-hero-label-line {
+    width: 32px;
+  }
+
+  .ke-home .ke-hero-reference-content h1 {
+    font-size: clamp(37px, 10vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -1.2px;
+    margin-bottom: 18px;
+  }
+
+  .ke-home .ke-hero-reference-content p {
+    font-size: 15px;
+    max-width: 420px;
+  }
+
+  .ke-home .ke-hero-reference-content .ke-btn {
+    margin-top: 25px;
+    min-height: 54px;
+    padding: 14px 22px;
+    font-size: 14px;
+  }
+
+  .ke-home .ke-hero-reference-footer {
+    left: 20px;
+    right: 20px;
+    min-height: 120px;
+    padding: 16px 0;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .ke-home .ke-hero-reference-contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: calc(100% - 65px);
+  }
+
+  .ke-home .ke-hero-reference-contact span,
+  .ke-home .ke-hero-reference-contact a {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .ke-home .ke-hero-reference-divider {
+    display: none;
+  }
+
+  .ke-home .ke-hero-reference-dots {
+    position: absolute;
+    right: 0;
+    bottom: 23px;
+  }
+
+  .ke-home .ke-hero-reference-dots span {
+    width: 10px;
+    height: 10px;
+  }
+}
       `}</style>
 
       <div className="ke-home">
         {/* ==================================
-            1. HERO SECTION
-        ================================== */}
-        {/* <HomeSlider /> */}
-        <section className="ke-hero">
-          <div className="ke-hero-inner">
-            <div className="ke-hero-content">
-              <img
-                src="/images/home-logo.PNG"
-                alt="Komal Electricals Logo"
-                className="ke-hero-logo"
-              />
-
-              <div className="ke-hero-label">
-                <span className="ke-live-dot"></span>
-                ELECTRICAL ENGINEERING & MANUFACTURING
-              </div>
-
-              <h1>
-                Powering Progress.
-                <br />
-                <span>Engineering Reliability.</span>
-              </h1>
-
-              <p className="ke-hero-description">
-                Welcome to Komal Electricals. We specialize in electrical
-                products and panel manufacturing solutions, with a focus on
-                quality, precision and customer requirements.
-              </p>
-
-              <div className="ke-hero-actions">
-                <Link to="/products" className="ke-btn ke-btn-primary">
-                  Explore Our Products
-                  <ArrowRight size={18} />
-                </Link>
-
-                <Link to="/get-a-quote" className="ke-btn ke-btn-outline">
-                  Discuss Your Requirement
-                  <ArrowUpRight size={18} />
-                </Link>
-              </div>
-
-              <div className="ke-hero-location">
-                <MapPin size={16} />
-                Aurangabad, Maharashtra, India
-              </div>
+    1. HERO SECTION
+================================== */}
+        <section className="ke-hero ke-hero-reference">
+          <div className="ke-hero-reference-content">
+            <div className="ke-hero-label">
+              <span className="ke-hero-label-line"></span>
+              KOMAL ELECTRICALS
             </div>
 
-            <div className="ke-hero-visual">
-              <div className="ke-orbit"></div>
+            <h1>
+              Powering
+              <br />
+              Industries.
+              <br />
+              <span>Engineering the Future.</span>
+            </h1>
 
-              <div className="ke-floating-label ke-float-top">
-                <ShieldCheck size={18} />
-                Quality Focused
-              </div>
+            <p>
+              Discover high quality Current Transformers designed for reliable
+              and accurate performance.
+            </p>
 
-              <div className="ke-visual-card">
-                <div className="ke-visual-icon">
-                  <Zap />
-                </div>
-
-                <h3>Electrical Excellence</h3>
-
-                <p>
-                  Product-focused engineering for industrial electrical
-                  applications.
-                </p>
-              </div>
-
-              <div className="ke-floating-label ke-float-bottom">
-                <Settings size={18} />
-                Engineered Solutions
-              </div>
-            </div>
+            <Link to="/products" className="ke-btn ke-btn-primary">
+              Explore Our Products
+              <ArrowRight size={20} />
+            </Link>
           </div>
+          <div className="ke-hero-reference-product">
+            <img
+              src="/images/hero-products.png"
+              alt="Komal Electricals current transformers"
+            />
+          </div>
+          <div className="ke-hero-reference-footer">
+            <div className="ke-hero-reference-contact">
+              <span>
+                <MapPin size={21} />
+                Aurangabad, Maharashtra, India
+              </span>
 
-          <div className="ke-hero-bottom">
-            <span>KOMAL ELECTRICALS — ESTABLISHED IN AURANGABAD</span>
-            <span>SCROLL TO DISCOVER ↓</span>
+              <span className="ke-hero-reference-divider"></span>
+
+              <a href="mailto:komalelectricals914@gmail.com">
+                <Mail size={21} />
+                komalelectricals914@gmail.com
+              </a>
+            </div>
+
+            <div
+              className="ke-hero-reference-dots"
+              aria-label="Slide indicators"
+            >
+              <span className="active"></span>
+              <span></span>
+              <span></span>
+            </div>
           </div>
         </section>
         <IndustriesSlider />;
@@ -2343,7 +2605,12 @@ function Home() {
         <section className="ke-section">
           <div className="ke-container ke-about-grid">
             <div className="ke-about-image-wrap ke-reveal">
-              <div className="ke-about-image"></div>
+              <div className="ke-about-image">
+                <img
+                  src="/images/refarance_img.PNG"
+                  alt="Komal Electricals manufacturing facility"
+                />
+              </div>
 
               <div className="ke-about-logo">
                 <img src="/images/komal-logo.png" alt="Komal Electricals" />
