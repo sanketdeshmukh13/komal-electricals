@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -16,6 +17,39 @@ export default function ProductDetails() {
   const { productId } = useParams();
 
   const product = products.find((item) => item.id === productId);
+
+  const [activeVariantIndex, setActiveVariantIndex] = useState(0);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  const variants = product?.variants?.length
+    ? product.variants
+    : [
+        {
+          id: product?.id,
+          name: product?.name,
+          number: product?.number,
+          description: product?.description,
+          images: product?.image
+            ? [{ src: product.image, alt: product.name }]
+            : [],
+          features: product?.features ?? [],
+          specifications: product?.specifications ?? [],
+          applications: product?.applications ?? [],
+        },
+      ];
+
+  const activeVariant = variants[activeVariantIndex];
+  const activeImages = activeVariant?.images ?? [];
+  const activeImage = activeImages[activeImageIndex];
+
+  useEffect(() => {
+    setActiveVariantIndex(0);
+    setActiveImageIndex(0);
+  }, [productId]);
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+  }, [activeVariantIndex]);
 
   if (!product) {
     return (
@@ -56,7 +90,7 @@ export default function ProductDetails() {
                 <span> Solutions</span>
               </h1>
 
-              <p>{product.description}</p>
+              <p>{activeVariant?.description || product.description}</p>
 
               <div className="ke-product-details-hero-actions">
                 <a
@@ -81,19 +115,85 @@ export default function ProductDetails() {
 
             <div className="ke-product-details-hero-image">
               <div className="ke-product-details-image-frame">
-                <img src={product.image} alt={product.name} />
+                {activeImage ? (
+                  <img
+                    key={activeImage.src}
+                    src={activeImage.src}
+                    alt={activeImage.alt || activeVariant.name}
+                  />
+                ) : (
+                  <div className="ke-product-details-image-placeholder">
+                    Product image coming soon
+                  </div>
+                )}
 
                 <div className="ke-product-details-image-label">
                   <span>PRODUCT</span>
-                  <strong>{product.number}</strong>
+                  <strong>{activeVariant?.number || product.number}</strong>
                 </div>
               </div>
 
               <div className="ke-product-details-image-orbit" />
+
+              {activeImages.length > 1 && (
+                <div className="ke-product-details-thumbnails">
+                  {activeImages.map((image, index) => (
+                    <button
+                      type="button"
+                      key={image.src}
+                      className={index === activeImageIndex ? "active" : ""}
+                      onClick={() => setActiveImageIndex(index)}
+                      aria-label={`Show image ${index + 1} of ${activeVariant.name}`}
+                      aria-pressed={index === activeImageIndex}
+                    >
+                      <img src={image.src} alt={image.alt || ""} />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
       </section>
+
+      {/* VARIANT SELECTOR */}
+      {variants.length > 1 && (
+        <section className="ke-product-details-variants">
+          <div className="ke-product-details-section-container">
+            <div className="ke-product-details-variants-heading">
+              <div className="ke-product-details-eyebrow dark">
+                <span />
+                AVAILABLE DESIGNS
+              </div>
+              <h2>
+                Choose your <span>product variant.</span>
+              </h2>
+            </div>
+
+            <div className="ke-product-details-variant-list">
+              {variants.map((variant, index) => (
+                <button
+                  type="button"
+                  key={variant.id}
+                  className={`ke-product-details-variant-button ${
+                    index === activeVariantIndex ? "active" : ""
+                  }`}
+                  onClick={() => setActiveVariantIndex(index)}
+                  aria-pressed={index === activeVariantIndex}
+                >
+                  <span className="ke-product-details-variant-number">
+                    0{index + 1}
+                  </span>
+                  <span className="ke-product-details-variant-name">
+                    {variant.name}
+                  </span>
+                  <ArrowUpRight size={18} />
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* PRODUCT INFORMATION */}
       <section
@@ -112,21 +212,19 @@ export default function ProductDetails() {
               <span> your requirements.</span>
             </h2>
 
-            <p>{product.description}</p>
+            <p>{activeVariant?.description || product.description}</p>
           </div>
 
           <div className="ke-product-details-information-grid">
             <div className="ke-product-details-feature-list">
               <h3>Product Features</h3>
 
-              {product.features.map((feature, index) => (
+              {(activeVariant?.features ?? []).map((feature, index) => (
                 <div className="ke-product-details-feature" key={feature}>
                   <span className="ke-product-details-feature-number">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-
                   <CheckCircle2 size={19} />
-
                   <span>{feature}</span>
                 </div>
               ))}
@@ -139,7 +237,7 @@ export default function ProductDetails() {
               </div>
 
               <div className="ke-product-details-spec-list">
-                {product.specifications.map((spec) => (
+                {(activeVariant?.specifications ?? []).map((spec) => (
                   <div className="ke-product-details-spec-row" key={spec.label}>
                     <span>{spec.label}</span>
                     <strong>{spec.value}</strong>
@@ -176,12 +274,12 @@ export default function ProductDetails() {
           </div>
 
           <div className="ke-product-details-applications-grid">
-            {product.applications.map((application, index) => (
+            {(activeVariant?.applications ?? []).map((application, index) => (
               <div
                 className="ke-product-details-application-card"
                 key={application}
               >
-                <span>0{index + 1}</span>
+                <span>{String(index + 1).padStart(2, "0")}</span>
                 <h3>{application}</h3>
                 <ArrowUpRight size={20} />
               </div>
@@ -196,7 +294,7 @@ export default function ProductDetails() {
           <div>
             <span>LET'S DISCUSS YOUR REQUIREMENTS</span>
             <h2>
-              Looking for {product.name}?
+              Looking for {activeVariant?.name || product.name}?
               <br />
               <strong>Let's talk.</strong>
             </h2>
@@ -213,7 +311,7 @@ export default function ProductDetails() {
         </div>
       </section>
 
-      {/* OTHER PRODUCTS */}
+      {/* OTHER PRODUCT GROUPS */}
       <section className="ke-product-details-related">
         <div className="ke-product-details-section-container">
           <div className="ke-product-details-related-heading">

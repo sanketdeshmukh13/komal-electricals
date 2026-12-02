@@ -783,3 +783,230 @@
     transition: none !important;
   }
 }
+/* =========================================
+   PRODUCT VARIANTS + IMAGE GALLERY
+========================================= */
+
+.ke-product-details-hero-image {
+  position: relative;
+  min-width: 0;
+  animation: keProductImageEnter 700ms ease both;
+}
+
+.ke-product-details-image-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.ke-product-details-image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: contain;
+  object-position: center;
+  transition:
+    transform 500ms ease,
+    opacity 350ms ease;
+}
+
+.ke-product-details-image-frame:hover img {
+  transform: scale(1.035);
+}
+
+.ke-product-details-image-placeholder {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  color: #64748b;
+  background: #f1f5f9;
+  border-radius: 16px;
+}
+
+.ke-product-details-thumbnails {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ke-product-details-thumbnails button {
+  width: 78px;
+  height: 68px;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid #dbe3ec;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    border-color 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.ke-product-details-thumbnails button:hover {
+  transform: translateY(-3px);
+}
+
+.ke-product-details-thumbnails button.active {
+  border-color: #ff7417;
+  box-shadow: 0 0 0 2px rgba(255, 116, 23, 0.15);
+}
+
+.ke-product-details-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Variant selector */
+.ke-product-details-variants {
+  position: relative;
+  padding: 70px 0;
+  background: #f7f9fc;
+}
+
+.ke-product-details-variants-heading {
+  margin-bottom: 28px;
+}
+
+.ke-product-details-variants-heading h2 {
+  margin: 14px 0 0;
+  color: #082747;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.15;
+}
+
+.ke-product-details-variants-heading h2 span {
+  color: #ff7417;
+}
+
+.ke-product-details-variant-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ke-product-details-variant-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 88px;
+  padding: 20px;
+  text-align: left;
+  border: 1px solid #dce4ed;
+  border-radius: 14px;
+  background: #fff;
+  color: #102d4b;
+  cursor: pointer;
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    background 250ms ease;
+}
+
+.ke-product-details-variant-button:hover {
+  transform: translateY(-4px);
+  border-color: #ff7417;
+  box-shadow: 0 12px 28px rgba(8, 39, 71, 0.09);
+}
+
+.ke-product-details-variant-button.active {
+  border-color: #ff7417;
+  background: #fff8f2;
+  box-shadow: 0 0 0 2px rgba(255, 116, 23, 0.12);
+}
+
+.ke-product-details-variant-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: #ff7417;
+  background: #fff0e5;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ke-product-details-variant-name {
+  flex: 1;
+  font-weight: 700;
+}
+
+.ke-product-details-variant-button > svg {
+  color: #ff7417;
+  flex-shrink: 0;
+}
+
+/* Entrance animation */
+@keyframes keProductImageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .ke-product-details-variants {
+    padding: 55px 0;
+  }
+
+  .ke-product-details-variant-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ke-product-details-thumbnails {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .ke-product-details-thumbnails button {
+    width: 66px;
+    height: 58px;
+  }
+
+  .ke-product-details-variants {
+    padding: 42px 0;
+  }
+
+  .ke-product-details-variant-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ke-product-details-variant-button {
+    min-height: 74px;
+    padding: 15px;
+  }
+
+  .ke-product-details-image-frame img {
+    min-height: 220px;
+  }
+}
+
+/* Respect reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  .ke-product-details-hero-image,
+  .ke-product-details-variant-button,
+  .ke-product-details-thumbnails button,
+  .ke-product-details-image-frame img {
+    animation: none;
+    transition: none;
+  }
+}

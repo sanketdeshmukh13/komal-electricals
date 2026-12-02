@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -46,7 +46,7 @@ const featuredProducts = [
       "Resin cast components and insulation solutions designed for electrical applications requiring dependable insulation and mechanical strength.",
     image: "/images/resin_cast_rectangle.PNG",
     icon: <Layers />,
-    tag: "FEATURED PRODUCT",
+    tag: "",
     slug: "resin-cast",
   },
   {
@@ -57,7 +57,7 @@ const featuredProducts = [
       "Tape wound electrical components manufactured with attention to material selection, winding precision and application requirements.",
     image: "/images/tape_wound.PNG",
     icon: <Cable />,
-    tag: "FEATURED PRODUCT",
+    tag: "",
     slug: "tape-wound",
   },
   {
@@ -68,7 +68,7 @@ const featuredProducts = [
       "Nylon-based components for electrical applications where suitable mechanical properties and insulation characteristics are required.",
     image: "/images/nylon.PNG",
     icon: <CircuitBoard />,
-    tag: "FEATURED PRODUCT",
+    tag: "",
     slug: "nylon",
   },
 ];
@@ -227,8 +227,42 @@ function SectionHeading({
     </div>
   );
 }
-
+const heroSlides = [
+  {
+    image: "/images/hero-products.png",
+    alt: "Komal Electricals current transformers",
+  },
+  {
+    image: "/images/hero-products-2.PNG",
+    alt: "Komal Electricals electrical product",
+  },
+  {
+    image: "/images/hero-products-3.PNG",
+    alt: "Komal Electricals electrical product",
+  },
+  {
+    image: "/images/hero-products-4.PNG",
+    alt: "Komal Electricals electrical product",
+  },
+  {
+    image: "/images/hero-products-5.PNG",
+    alt: "Komal Electricals electrical product",
+  },
+  {
+    image: "/images/hero-products-6.PNG",
+    alt: "Komal Electricals electrical product",
+  },
+];
 function Home() {
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
+    }, 4000); // changes slide every 4 seconds
+
+    return () => clearInterval(timer);
+  }, []);
   useEffect(() => {
     const revealElements = document.querySelectorAll(".ke-reveal");
 
@@ -540,12 +574,32 @@ function Home() {
   justify-content: center;
 }
 
-.ke-home .ke-hero-reference-product img {
+.ke-home .ke-hero-reference-product {
+  overflow: hidden;
+}
+
+.ke-home .ke-hero-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ke-home .ke-hero-slide {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 700ms ease, visibility 700ms ease;
+}
+
+.ke-home .ke-hero-slide.active {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* Bottom contact row */
@@ -596,15 +650,23 @@ function Home() {
   gap: 12px;
 }
 
-.ke-home .ke-hero-reference-dots span {
+.ke-home .ke-hero-reference-dots button {
   width: 13px;
   height: 13px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
   background: #fff;
+  cursor: pointer;
 }
 
-.ke-home .ke-hero-reference-dots span.active {
+.ke-home .ke-hero-reference-dots button.active {
   background: #ff7818;
+}
+
+.ke-home .ke-hero-reference-dots button:focus-visible {
+  outline: 2px solid #ff7818;
+  outline-offset: 4px;
 }
 
 /* Tablet */
@@ -719,10 +781,10 @@ function Home() {
     bottom: 20px;
   }
 
-  .ke-home .ke-hero-reference-dots span {
-    width: 10px;
-    height: 10px;
-  }
+ .ke-home .ke-hero-reference-dots button {
+  width: 10px;
+  height: 10px;
+}
 }
 
 /* ==========================================
@@ -2532,10 +2594,18 @@ function Home() {
             </Link>
           </div>
           <div className="ke-hero-reference-product">
-            <img
-              src="/images/hero-products.png"
-              alt="Komal Electricals current transformers"
-            />
+            <div className="ke-hero-slides">
+              {heroSlides.map((slide, index) => (
+                <img
+                  key={slide.image}
+                  src={slide.image}
+                  alt={slide.alt}
+                  className={`ke-hero-slide ${
+                    index === activeHeroSlide ? "active" : ""
+                  }`}
+                />
+              ))}
+            </div>
           </div>
           <div className="ke-hero-reference-footer">
             <div className="ke-hero-reference-contact">
@@ -2556,16 +2626,22 @@ function Home() {
               className="ke-hero-reference-dots"
               aria-label="Slide indicators"
             >
-              <span className="active"></span>
-              <span></span>
-              <span></span>
+              {heroSlides.map((slide, index) => (
+                <button
+                  key={slide.image}
+                  type="button"
+                  className={index === activeHeroSlide ? "active" : ""}
+                  aria-label={`Show slide ${index + 1}`}
+                  aria-current={index === activeHeroSlide ? "true" : undefined}
+                  onClick={() => setActiveHeroSlide(index)}
+                />
+              ))}
             </div>
           </div>
         </section>
-        <IndustriesSlider />;
         {/* ==================================
             2. COMPANY HIGHLIGHTS
-        ================================== */}
+            ================================== */}
         <section className="ke-trust-strip">
           <div className="ke-trust-item">
             <Factory />
@@ -2734,6 +2810,7 @@ function Home() {
             </div>
           </div>
         </section>
+        <IndustriesSlider />;
         {/* ==================================
             5. ELECTRICAL PANEL SOLUTIONS
         ================================== */}
