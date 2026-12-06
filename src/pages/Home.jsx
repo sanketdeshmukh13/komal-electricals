@@ -32,6 +32,8 @@ import {
 } from "lucide-react";
 // import HomeSlider from "../components/HomeSlider";
 import IndustriesSlider from "../components/IndustriesSlider";
+import IndustriesWeServe from "../components/IndustriesWeServe";
+import "../styles/home.css";
 /* ==========================================
    KOMAL ELECTRICALS - HOMEPAGE
    Logo: public/images/komal-logo.png
@@ -2568,7 +2570,7 @@ function Home() {
         {/* ==================================
     1. HERO SECTION
 ================================== */}
-        <section className="ke-hero ke-hero-reference">
+        {/* <section className="ke-hero ke-hero-reference">
           <div className="ke-hero-reference-content">
             <div className="ke-hero-label">
               <span className="ke-hero-label-line"></span>
@@ -2640,6 +2642,17 @@ function Home() {
           </div>
         </section>
         {/* ==================================
+    1. IMAGE HERO BANNER
+================================== */}
+        <section className="ke-image-hero">
+          <img
+            src="/images/komal-hero-banner.png"
+            alt="Komal Electricals - Powering Industries, Engineering the Future"
+            className="ke-image-hero-banner"
+            fetchPriority="high"
+          />
+        </section>
+        {/* ==================================
             2. COMPANY HIGHLIGHTS
             ================================== */}
         <section className="ke-trust-strip">
@@ -2686,10 +2699,6 @@ function Home() {
                   src="/images/refarance_img.PNG"
                   alt="Komal Electricals manufacturing facility"
                 />
-              </div>
-
-              <div className="ke-about-logo">
-                <img src="/images/komal-logo.png" alt="Komal Electricals" />
               </div>
             </div>
 
@@ -2746,6 +2755,7 @@ function Home() {
             </div>
           </div>
         </section>
+        <IndustriesWeServe />
         {/* ==================================
             4. FEATURED PRODUCTS
         ================================== */}

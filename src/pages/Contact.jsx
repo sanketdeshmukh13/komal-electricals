@@ -5,19 +5,25 @@ const contactDetails = [
   {
     icon: "☎",
     label: "Call us",
-    value: "Add your phone number",
-    href: "tel:+910000000000",
+    value: "9890948497 , 9822440757",
+    href: "tel:+919890948497 , tel:+919822440757",
   },
+  // {
+  //   icon: "☎",
+  //   label: "Call us",
+  //   value: "9822440757",
+  //   href: "tel:+919822440757",
+  // },
   {
     icon: "✉",
     label: "Email us",
-    value: "Add your email address",
-    href: "mailto:your-email@example.com",
+    value: "komalelectricals914@gmail.com",
+    href: "mailto:komalelectricals914@gmail.com",
   },
   {
     icon: "⌖",
     label: "Visit us",
-    value: "Add your business address",
+    value: "Gut No 10/2 , Wadgaon(ko), Waluj MIDC , Chh. Sambhajinagar-431136",
     href: null,
   },
 ];

@@ -12,6 +12,7 @@ import {
 import { products } from "../data/products";
 import ProductCard from "../components/ProductCard";
 import "../styles/products.css";
+import IndustriesWeServe from "../components/IndustriesWeServe";
 
 const categories = [
   "All Products",
@@ -210,6 +211,7 @@ export default function Products() {
           </div>
         )}
       </section>
+      <IndustriesWeServe />
 
       {/* MANUFACTURING SECTION */}
       <section className="ke-products-manufacturing">
