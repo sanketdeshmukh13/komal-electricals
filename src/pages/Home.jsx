@@ -32,7 +32,7 @@ import {
 } from "lucide-react";
 // import HomeSlider from "../components/HomeSlider";
 import IndustriesSlider from "../components/IndustriesSlider";
-import IndustriesWeServe from "../components/IndustriesWeServe";
+// import IndustriesWeServe from "../components/IndustriesWeServe";
 import "../styles/home.css";
 /* ==========================================
    KOMAL ELECTRICALS - HOMEPAGE
@@ -42,70 +42,50 @@ import "../styles/home.css";
 const featuredProducts = [
   {
     number: "01",
-    title: "Resin Cast",
-    subtitle: "Electrical Insulation Solutions",
-    description:
-      "Resin cast components and insulation solutions designed for electrical applications requiring dependable insulation and mechanical strength.",
-    image: "/images/resin_cast_rectangle.PNG",
-    icon: <Layers />,
-    tag: "",
-    slug: "resin-cast",
-  },
-  {
-    number: "02",
     title: "Tape Wound",
     subtitle: "Precision Wound Components",
     description:
-      "Tape wound electrical components manufactured with attention to material selection, winding precision and application requirements.",
+      "Tape wound electrical components manufactured with attention to material selection, winding precision, insulation properties and application requirements.",
     image: "/images/tape_wound.PNG",
     icon: <Cable />,
-    tag: "",
+    tag: "....",
     slug: "tape-wound",
   },
+
+  {
+    number: "02",
+    title: "Resin Cast Round",
+    subtitle: "Round Electrical Insulation Solutions",
+    description:
+      "Round resin cast components designed for electrical applications requiring reliable insulation, mechanical strength and consistent performance.",
+    image: "/images/round-rc-2.PNG",
+    icon: <Layers />,
+    tag: ".....",
+    slug: "resin-cast-round",
+  },
+
   {
     number: "03",
+    title: "Resin Cast Rectangle",
+    subtitle: "Rectangular Insulation Components",
+    description:
+      "Rectangular resin cast components developed for electrical applications with a focus on insulation, durability and application-specific requirements.",
+    image: "/images/resin_cast_rectangle.PNG",
+    icon: <Layers />,
+    tag: ".....",
+    slug: "resin-cast-rectangle",
+  },
+
+  {
+    number: "04",
     title: "Nylon",
     subtitle: "Electrical Insulation Components",
     description:
-      "Nylon-based components for electrical applications where suitable mechanical properties and insulation characteristics are required.",
+      "Nylon-based components for electrical applications where suitable mechanical properties, dimensional accuracy and insulation characteristics are required.",
     image: "/images/nylon.PNG",
     icon: <CircuitBoard />,
-    tag: "",
+    tag: ".....",
     slug: "nylon",
-  },
-];
-
-const panelProducts = [
-  {
-    title: "PCC Panels",
-    subtitle: "Power Control Centre",
-    description:
-      "Power distribution and control solutions for industrial applications.",
-    icon: <Zap />,
-    slug: "pcc-panel",
-  },
-  {
-    title: "MCC Panels",
-    subtitle: "Motor Control Centre",
-    description:
-      "Electrical control solutions for industrial motor applications.",
-    icon: <Settings />,
-    slug: "mcc-panel",
-  },
-  {
-    title: "APFC Panels",
-    subtitle: "Automatic Power Factor Correction",
-    description:
-      "Solutions for automatic power factor correction applications.",
-    icon: <Gauge />,
-    slug: "apfc-panel",
-  },
-  {
-    title: "LT Panels",
-    subtitle: "Low Tension Panels",
-    description: "Low voltage electrical distribution and control solutions.",
-    icon: <CircuitBoard />,
-    slug: "lt-panel",
   },
 ];
 
@@ -2683,7 +2663,7 @@ function Home() {
           <div className="ke-trust-item">
             <MapPin />
             <div>
-              <strong>Aurangabad</strong>
+              <strong>Chh Sambhajinagar</strong>
               <span>Maharashtra, India</span>
             </div>
           </div>
@@ -2714,15 +2694,15 @@ function Home() {
               </h2>
 
               <p>
-                Komal Electricals is an electrical products and panel
-                manufacturing company based in Aurangabad, Maharashtra, India.
+                Komal Electricals is an electrical products and Current
+                Transformer manufacturing company based in Chh Sambhajinagar,
+                Waluj, Maharashtra, India.
               </p>
 
               <p>
                 We focus on manufacturing electrical components and panel
                 solutions for industrial and commercial applications. Our
-                product portfolio includes Resin Cast, Tape Wound, Nylon and
-                various electrical panels.
+                product portfolio includes Resin Cast, Tape Wound and Nylon.
               </p>
 
               <p>
@@ -2755,7 +2735,7 @@ function Home() {
             </div>
           </div>
         </section>
-        <IndustriesWeServe />
+        {/* <IndustriesWeServe /> */}
         {/* ==================================
             4. FEATURED PRODUCTS
         ================================== */}
@@ -2821,260 +2801,6 @@ function Home() {
           </div>
         </section>
         <IndustriesSlider />;
-        {/* ==================================
-            5. ELECTRICAL PANEL SOLUTIONS
-        ================================== */}
-        <section className="ke-section ke-panels">
-          <div className="ke-container">
-            <SectionHeading
-              eyebrow="ELECTRICAL PANEL SOLUTIONS"
-              title="Power Distribution &"
-              highlight="Control Panels"
-              description="Explore our electrical panel categories for industrial power distribution, motor control and electrical management applications."
-            />
-
-            <div className="ke-panel-grid">
-              {panelProducts.map((product, index) => (
-                <div
-                  className={`ke-panel-card ke-reveal ke-delay-${index + 1}`}
-                  key={product.title}
-                >
-                  <div className="ke-panel-icon">{product.icon}</div>
-
-                  <h3>{product.title}</h3>
-
-                  <small>{product.subtitle}</small>
-
-                  <p>{product.description}</p>
-
-                  <Link to={`/products/${product.slug}`}>
-                    Explore Solution
-                    <ArrowUpRight size={17} />
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        {/* ==================================
-            6. WHY CHOOSE US
-        ================================== */}
-        <section className="ke-section ke-capabilities">
-          <div className="ke-container">
-            <SectionHeading
-              eyebrow="WHY KOMAL ELECTRICALS"
-              title="The Right Approach to"
-              highlight="Electrical Solutions"
-              description="Our focus is on understanding applications, selecting suitable solutions and maintaining a quality-conscious manufacturing approach."
-              light
-            />
-
-            <div className="ke-capability-grid">
-              {advantages.map((item, index) => (
-                <div
-                  className={`ke-capability-card ke-reveal ke-delay-${index + 1}`}
-                  key={item.title}
-                >
-                  {item.icon}
-
-                  <h3>{item.title}</h3>
-
-                  <p>{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        {/* ==================================
-            7. INDUSTRIES WE SERVE
-        ================================== */}
-        <section className="ke-section ke-industries">
-          <div className="ke-container">
-            <SectionHeading
-              eyebrow="INDUSTRIES & APPLICATIONS"
-              title="Solutions Across"
-              highlight="Industries"
-              description="Our electrical products and solutions are intended for a range of industrial and commercial application requirements."
-              center
-            />
-
-            <div className="ke-industry-grid">
-              {industries.map((industry, index) => (
-                <div
-                  className={`ke-industry-card ke-reveal ke-delay-${(index % 3) + 1}`}
-                  key={industry.title}
-                >
-                  <span>0{index + 1}</span>
-
-                  {industry.icon}
-
-                  <h3>{industry.title}</h3>
-
-                  <p>{industry.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        {/* ==================================
-            8. MANUFACTURING SECTION
-        ================================== */}
-        <section className="ke-manufacturing">
-          <div className="ke-manufacturing-visual">
-            <div className="ke-manufacturing-label">
-              <strong>Komal Electricals</strong>
-              <span>Manufacturing & Engineering Approach</span>
-            </div>
-          </div>
-
-          <div className="ke-manufacturing-content ke-reveal">
-            <span className="ke-eyebrow">
-              <span className="eyebrow-line"></span>
-              MANUFACTURING CAPABILITIES
-            </span>
-
-            <h2>
-              From Engineering
-              <span> to Manufacturing.</span>
-            </h2>
-
-            <p>
-              We emphasize a structured approach to manufacturing electrical
-              products and panels. Understanding the application, planning the
-              process and focusing on quality are central to our approach.
-            </p>
-
-            <div className="ke-manufacturing-list">
-              <div>
-                <CheckCircle2 />
-                Requirement-based planning
-              </div>
-
-              <div>
-                <CheckCircle2 />
-                Product and material selection
-              </div>
-
-              <div>
-                <CheckCircle2 />
-                Manufacturing and assembly
-              </div>
-
-              <div>
-                <CheckCircle2 />
-                Inspection as per requirements
-              </div>
-            </div>
-
-            <Link to="/manufacturing" className="ke-btn ke-btn-primary">
-              Explore Manufacturing
-              <ArrowRight size={18} />
-            </Link>
-          </div>
-        </section>
-        {/* ==================================
-            9. MANUFACTURING WORKFLOW
-        ================================== */}
-        <section className="ke-section ke-process">
-          <div className="ke-container">
-            <SectionHeading
-              eyebrow="OUR WORKING PROCESS"
-              title="A Structured Approach to"
-              highlight="Every Requirement"
-              description="We follow a requirement-oriented workflow to understand and coordinate electrical product manufacturing projects."
-              center
-            />
-
-            <div className="ke-process-grid">
-              {manufacturingSteps.map((step, index) => (
-                <div
-                  className={`ke-process-card ke-reveal ke-delay-${index + 1}`}
-                  key={step.number}
-                >
-                  <div className="ke-process-number">{step.number}</div>
-
-                  <div className="ke-process-icon">{step.icon}</div>
-
-                  <h3>{step.title}</h3>
-
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        {/* ==================================
-            10. QUALITY COMMITMENT
-        ================================== */}
-        <section className="ke-section ke-quality">
-          <div className="ke-container ke-quality-grid">
-            <div className="ke-quality-visual ke-reveal">
-              <Award />
-
-              <h3>
-                Quality is an important part of every electrical solution.
-              </h3>
-
-              <p>
-                Our focus is on product requirements, suitable materials and
-                inspection.
-              </p>
-            </div>
-
-            <div className="ke-quality-content ke-reveal">
-              <span className="ke-eyebrow">
-                <span className="eyebrow-line"></span>
-                OUR QUALITY COMMITMENT
-              </span>
-
-              <h2>
-                Quality in Every
-                <span> Detail.</span>
-              </h2>
-
-              <p>
-                We understand that electrical products require attention to
-                specifications, materials and manufacturing processes. We aim to
-                maintain a quality-conscious approach throughout our work.
-              </p>
-
-              <div className="ke-quality-point">
-                <ShieldCheck />
-
-                <div>
-                  <h4>Material Consideration</h4>
-                  <p>
-                    Attention to appropriate material selection based on product
-                    applications.
-                  </p>
-                </div>
-              </div>
-
-              <div className="ke-quality-point">
-                <ClipboardCheck />
-
-                <div>
-                  <h4>Process-oriented Manufacturing</h4>
-                  <p>
-                    Focus on organized manufacturing and assembly processes.
-                  </p>
-                </div>
-              </div>
-
-              <div className="ke-quality-point">
-                <CheckCircle2 />
-
-                <div>
-                  <h4>Product Inspection</h4>
-                  <p>
-                    Inspection and verification based on applicable
-                    specifications and requirements.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
         {/* ==================================
             11. ENQUIRY CTA
         ================================== */}

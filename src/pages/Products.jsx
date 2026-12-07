@@ -26,12 +26,12 @@ export default function Products() {
   const [searchTerm, setSearchTerm] = useState("");
 
   const filteredProducts = useMemo(() => {
+    const search = searchTerm.toLowerCase().trim();
+
     return products.filter((product) => {
       const matchesCategory =
         activeCategory === "All Products" ||
         product.category === activeCategory;
-
-      const search = searchTerm.toLowerCase().trim();
 
       const matchesSearch =
         product.name.toLowerCase().includes(search) ||

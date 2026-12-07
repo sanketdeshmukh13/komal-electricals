@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,8 +9,13 @@ import {
   ChevronRight,
   Factory,
   ShieldCheck,
+  Settings,
+  ClipboardCheck,
+  Ruler,
+  Wrench,
   Zap,
 } from "lucide-react";
+
 import { products } from "../data/products";
 import "../styles/productDetails.css";
 
@@ -18,38 +24,20 @@ export default function ProductDetails() {
 
   const product = products.find((item) => item.id === productId);
 
-  const [activeVariantIndex, setActiveVariantIndex] = useState(0);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
-  const variants = product?.variants?.length
-    ? product.variants
-    : [
-        {
-          id: product?.id,
-          name: product?.name,
-          number: product?.number,
-          description: product?.description,
-          images: product?.image
-            ? [{ src: product.image, alt: product.name }]
-            : [],
-          features: product?.features ?? [],
-          specifications: product?.specifications ?? [],
-          applications: product?.applications ?? [],
-        },
-      ];
+  const images = product?.images?.length
+    ? product.images
+    : product?.image
+      ? [product.image]
+      : [];
 
-  const activeVariant = variants[activeVariantIndex];
-  const activeImages = activeVariant?.images ?? [];
-  const activeImage = activeImages[activeImageIndex];
+  const activeImage = images[activeImageIndex];
 
   useEffect(() => {
-    setActiveVariantIndex(0);
     setActiveImageIndex(0);
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [productId]);
-
-  useEffect(() => {
-    setActiveImageIndex(0);
-  }, [activeVariantIndex]);
 
   if (!product) {
     return (
@@ -63,9 +51,47 @@ export default function ProductDetails() {
 
   const otherProducts = products.filter((item) => item.id !== product.id);
 
+  const informationSections = [
+    {
+      title: "Key Features",
+      subtitle: "PRODUCT ADVANTAGES",
+      description:
+        "Explore the important product characteristics and manufacturing features.",
+      icon: Zap,
+      items: product.features,
+    },
+    {
+      title: "Applications",
+      subtitle: "WHERE IT IS USED",
+      description:
+        "Designed to support different electrical, industrial and engineering requirements.",
+      icon: Factory,
+      items: product.applications,
+    },
+    {
+      title: "Quality Testing",
+      subtitle: "QUALITY ASSURANCE",
+      description:
+        "Quality inspection points considered during product manufacturing and evaluation.",
+      icon: ClipboardCheck,
+      items: product.qualityTesting,
+    },
+    {
+      title: "Customized Solutions",
+      subtitle: "BUILT AROUND YOUR NEEDS",
+      description:
+        "We work around customer drawings, product dimensions and application requirements.",
+      icon: Wrench,
+      items: product.customizedSolutions,
+    },
+  ];
+
   return (
     <main className="ke-product-details-page">
-      {/* HERO */}
+      {/* =====================================
+          HERO SECTION
+      ===================================== */}
+
       <section className="ke-product-details-hero">
         <div className="ke-product-details-hero-bg" />
 
@@ -79,6 +105,8 @@ export default function ProductDetails() {
           </div>
 
           <div className="ke-product-details-hero-grid">
+            {/* PRODUCT INFORMATION */}
+
             <div className="ke-product-details-hero-content">
               <div className="ke-product-details-eyebrow">
                 <span />
@@ -90,7 +118,7 @@ export default function ProductDetails() {
                 <span> Solutions</span>
               </h1>
 
-              <p>{activeVariant?.description || product.description}</p>
+              <p>{product.description}</p>
 
               <div className="ke-product-details-hero-actions">
                 <a
@@ -113,14 +141,12 @@ export default function ProductDetails() {
               </div>
             </div>
 
+            {/* PRODUCT IMAGE */}
+
             <div className="ke-product-details-hero-image">
               <div className="ke-product-details-image-frame">
                 {activeImage ? (
-                  <img
-                    key={activeImage.src}
-                    src={activeImage.src}
-                    alt={activeImage.alt || activeVariant.name}
-                  />
+                  <img key={activeImage} src={activeImage} alt={product.name} />
                 ) : (
                   <div className="ke-product-details-image-placeholder">
                     Product image coming soon
@@ -129,24 +155,24 @@ export default function ProductDetails() {
 
                 <div className="ke-product-details-image-label">
                   <span>PRODUCT</span>
-                  <strong>{activeVariant?.number || product.number}</strong>
+                  <strong>{product.number}</strong>
                 </div>
               </div>
 
               <div className="ke-product-details-image-orbit" />
 
-              {activeImages.length > 1 && (
+              {images.length > 1 && (
                 <div className="ke-product-details-thumbnails">
-                  {activeImages.map((image, index) => (
+                  {images.map((image, index) => (
                     <button
                       type="button"
-                      key={image.src}
+                      key={image}
                       className={index === activeImageIndex ? "active" : ""}
                       onClick={() => setActiveImageIndex(index)}
-                      aria-label={`Show image ${index + 1} of ${activeVariant.name}`}
+                      aria-label={`Show product image ${index + 1}`}
                       aria-pressed={index === activeImageIndex}
                     >
-                      <img src={image.src} alt={image.alt || ""} />
+                      <img src={image} alt="" />
                     </button>
                   ))}
                 </div>
@@ -156,46 +182,10 @@ export default function ProductDetails() {
         </div>
       </section>
 
-      {/* VARIANT SELECTOR */}
-      {variants.length > 1 && (
-        <section className="ke-product-details-variants">
-          <div className="ke-product-details-section-container">
-            <div className="ke-product-details-variants-heading">
-              <div className="ke-product-details-eyebrow dark">
-                <span />
-                AVAILABLE DESIGNS
-              </div>
-              <h2>
-                Choose your <span>product variant.</span>
-              </h2>
-            </div>
+      {/* =====================================
+          PRODUCT INTRODUCTION
+      ===================================== */}
 
-            <div className="ke-product-details-variant-list">
-              {variants.map((variant, index) => (
-                <button
-                  type="button"
-                  key={variant.id}
-                  className={`ke-product-details-variant-button ${
-                    index === activeVariantIndex ? "active" : ""
-                  }`}
-                  onClick={() => setActiveVariantIndex(index)}
-                  aria-pressed={index === activeVariantIndex}
-                >
-                  <span className="ke-product-details-variant-number">
-                    0{index + 1}
-                  </span>
-                  <span className="ke-product-details-variant-name">
-                    {variant.name}
-                  </span>
-                  <ArrowUpRight size={18} />
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* PRODUCT INFORMATION */}
       <section
         className="ke-product-details-information"
         id="product-information"
@@ -212,49 +202,61 @@ export default function ProductDetails() {
               <span> your requirements.</span>
             </h2>
 
-            <p>{activeVariant?.description || product.description}</p>
+            <p>{product.description}</p>
           </div>
 
-          <div className="ke-product-details-information-grid">
-            <div className="ke-product-details-feature-list">
-              <h3>Product Features</h3>
+          {/* KEY FEATURES */}
 
-              {(activeVariant?.features ?? []).map((feature, index) => (
+          <div className="ke-product-details-feature-list">
+            <div className="ke-product-details-spec-heading">
+              <Zap size={23} />
+              <h3>Key Features</h3>
+            </div>
+
+            <div className="ke-product-details-feature-grid">
+              {product.features.map((feature, index) => (
                 <div className="ke-product-details-feature" key={feature}>
                   <span className="ke-product-details-feature-number">
                     {String(index + 1).padStart(2, "0")}
                   </span>
+
                   <CheckCircle2 size={19} />
+
                   <span>{feature}</span>
                 </div>
               ))}
             </div>
+          </div>
 
-            <div className="ke-product-details-specifications">
-              <div className="ke-product-details-spec-heading">
-                <Zap size={23} />
-                <h3>Product Specifications</h3>
-              </div>
+          {/* PRODUCT SPECIFICATIONS */}
 
-              <div className="ke-product-details-spec-list">
-                {(activeVariant?.specifications ?? []).map((spec) => (
-                  <div className="ke-product-details-spec-row" key={spec.label}>
-                    <span>{spec.label}</span>
-                    <strong>{spec.value}</strong>
-                  </div>
-                ))}
-              </div>
-
-              <p className="ke-product-details-spec-note">
-                Final specifications and customization options can be confirmed
-                based on your application.
-              </p>
+          <div className="ke-product-details-specifications">
+            <div className="ke-product-details-spec-heading">
+              <Ruler size={23} />
+              <h3>Product Specifications</h3>
             </div>
+
+            <div className="ke-product-details-spec-list">
+              {product.specifications.map((spec) => (
+                <div className="ke-product-details-spec-row" key={spec.label}>
+                  <span>{spec.label}</span>
+                  <strong>{spec.value}</strong>
+                </div>
+              ))}
+            </div>
+
+            <p className="ke-product-details-spec-note">
+              Final product specifications and customization options can be
+              confirmed based on your application and requirements.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* APPLICATIONS */}
+      {/* =====================================
+          APPLICATIONS
+      ===================================== */}
+
       <section className="ke-product-details-applications">
         <div className="ke-product-details-section-container">
           <div className="ke-product-details-applications-heading">
@@ -274,13 +276,15 @@ export default function ProductDetails() {
           </div>
 
           <div className="ke-product-details-applications-grid">
-            {(activeVariant?.applications ?? []).map((application, index) => (
+            {product.applications.map((application, index) => (
               <div
                 className="ke-product-details-application-card"
                 key={application}
               >
                 <span>{String(index + 1).padStart(2, "0")}</span>
+
                 <h3>{application}</h3>
+
                 <ArrowUpRight size={20} />
               </div>
             ))}
@@ -288,19 +292,110 @@ export default function ProductDetails() {
         </div>
       </section>
 
-      {/* QUOTE CTA */}
+      {/* =====================================
+          QUALITY TESTING
+      ===================================== */}
+
+      <section className="ke-product-details-quality">
+        <div className="ke-product-details-section-container">
+          <div className="ke-product-details-quality-heading">
+            <div className="ke-product-details-eyebrow dark">
+              <span />
+              OUR QUALITY APPROACH
+            </div>
+
+            <h2>
+              Quality at every
+              <span> manufacturing stage.</span>
+            </h2>
+
+            <p>
+              We emphasize quality checks and product inspection according to
+              the applicable product requirements.
+            </p>
+          </div>
+
+          <div className="ke-product-details-quality-grid">
+            {product.qualityTesting.map((test, index) => (
+              <div className="ke-product-details-quality-card" key={test}>
+                <div className="ke-product-details-quality-icon">
+                  <ShieldCheck size={25} />
+                </div>
+
+                <span>QUALITY CHECK {String(index + 1).padStart(2, "0")}</span>
+
+                <h3>{test}</h3>
+
+                <CheckCircle2 size={18} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================
+          CUSTOMIZED SOLUTIONS
+      ===================================== */}
+
+      <section className="ke-product-details-custom">
+        <div className="ke-product-details-section-container">
+          <div className="ke-product-details-custom-grid">
+            <div className="ke-product-details-custom-content">
+              <div className="ke-product-details-eyebrow">
+                <span />
+                CUSTOMIZATION
+              </div>
+
+              <h2>
+                Your requirements.
+                <span> Our solutions.</span>
+              </h2>
+
+              <p>
+                Every application can have different requirements. Komal
+                Electricals works with customers to understand product
+                dimensions, materials, drawings and intended applications.
+              </p>
+
+              <Link to="/contact" className="ke-product-details-custom-button">
+                Discuss Your Requirements
+                <ArrowUpRight size={19} />
+              </Link>
+            </div>
+
+            <div className="ke-product-details-custom-list">
+              {product.customizedSolutions.map((solution, index) => (
+                <div className="ke-product-details-custom-item" key={solution}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+
+                  <p>{solution}</p>
+
+                  <CheckCircle2 size={19} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================
+          QUOTE CTA
+      ===================================== */}
+
       <section className="ke-product-details-cta">
         <div className="ke-product-details-cta-container">
           <div>
             <span>LET'S DISCUSS YOUR REQUIREMENTS</span>
+
             <h2>
-              Looking for {activeVariant?.name || product.name}?
+              Looking for {product.name}?
               <br />
               <strong>Let's talk.</strong>
             </h2>
+
             <p>
-              Contact Komal Electricals to discuss your requirements and get
-              product information.
+              Contact Komal Electricals to discuss your product requirements and
+              get more information.
             </p>
           </div>
 
@@ -311,7 +406,10 @@ export default function ProductDetails() {
         </div>
       </section>
 
-      {/* OTHER PRODUCT GROUPS */}
+      {/* =====================================
+          OTHER PRODUCTS
+      ===================================== */}
+
       <section className="ke-product-details-related">
         <div className="ke-product-details-section-container">
           <div className="ke-product-details-related-heading">
