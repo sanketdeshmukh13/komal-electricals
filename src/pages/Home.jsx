@@ -34,6 +34,7 @@ import {
 import IndustriesSlider from "../components/IndustriesSlider";
 // import IndustriesWeServe from "../components/IndustriesWeServe";
 import "../styles/home.css";
+
 /* ==========================================
    KOMAL ELECTRICALS - HOMEPAGE
    Logo: public/images/komal-logo.png
@@ -2736,6 +2737,7 @@ function Home() {
           </div>
         </section>
         {/* <IndustriesWeServe /> */}
+        <IndustriesSlider />
         {/* ==================================
             4. FEATURED PRODUCTS
         ================================== */}
@@ -2846,7 +2848,7 @@ function Home() {
 
             <div>
               <h4>Our Location</h4>
-              <p>Aurangabad, Maharashtra, India</p>
+              <p>Chh.Sambhajinagar, Maharashtra, India</p>
             </div>
           </div>
 

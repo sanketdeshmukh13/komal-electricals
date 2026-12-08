@@ -47,10 +47,10 @@ function Footer() {
   ];
 
   const productLinks = [
-    { name: "PCC Panels", path: "/products/pcc-panel" },
-    { name: "MCC Panels", path: "/products/mcc-panel" },
-    { name: "APFC Panels", path: "/products/apfc-panel" },
-    { name: "LT Panels", path: "/products/lt-panel" },
+    { name: "Tape Wound", path: "/products/tape-wound" },
+    { name: "Resin Cast Round", path: "/products/resin-cast-round" },
+    { name: "Resin Cast Rectangle", path: "/products/resin-cast-rectangle" },
+    { name: "Nylon", path: "/products/nylon" },
   ];
 
   const handleBackToTop = () => {
@@ -115,7 +115,7 @@ function Footer() {
 
               <div>
                 <strong>Our Location</strong>
-                <span>Aurangabad, Maharashtra, India</span>
+                <span>Chh. Sambhajinagar, Maharashtra, India</span>
               </div>
             </div>
           </div>

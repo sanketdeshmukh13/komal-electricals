@@ -922,3 +922,56 @@
     transform: none;
   }
 }
+
+/* New enquiry form fields */
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.contact-form select {
+  padding: 14px 16px;
+  border: 1px solid #d9dfe7;
+  border-radius: 8px;
+  background: #fff;
+  color: #071426;
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.contact-form select:focus {
+  border-color: #f28b36;
+  box-shadow: 0 0 0 3px rgba(242, 139, 54, 0.12);
+}
+
+.contact-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.contact-submit-status {
+  padding: 13px 16px;
+  margin: 14px 0;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.contact-submit-status.success {
+  color: #176b3a;
+  background: #e9f8ef;
+  border: 1px solid #a9dfbb;
+}
+
+.contact-submit-status.error {
+  color: #b42318;
+  background: #fff0ef;
+  border: 1px solid #f2b8b5;
+}
